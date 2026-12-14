@@ -1,0 +1,225 @@
+/* =====================================
+   PAGE : le terrain occupe tout l'ecran,
+   les panneaux sont poses par-dessus
+   ===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;              /* pas de defilement de la page */
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #222;
+}
+
+/* Le canvas de Three.js remplit la fenetre, derriere les panneaux */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    display: block;
+}
+
+/* =====================================
+   PANNEAUX LATERAUX (gauche et droite)
+   ===================================== */
+
+.panneau-lateral {
+    position: fixed;
+    top: 12px;
+    z-index: 10;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;              /* defilement interne si le panneau est long */
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    padding: 12px;
+}
+
+.panneau-lateral h2 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    color: #2456a6;
+}
+
+/* =====================================
+   GAUCHE : RESULTATS DES TIRS
+   ===================================== */
+
+#resultats {
+    left: 12px;
+    width: 340px;
+}
+
+#resultats table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Bordures visibles, exigees par le sujet */
+#resultats table,
+#resultats th,
+#resultats td {
+    border: 1px solid #333;
+}
+
+#resultats th,
+#resultats td {
+    padding: 4px 5px;
+    text-align: center;
+    font-size: 12px;
+}
+
+#resultats th {
+    background: #2456a6;
+    color: white;
+}
+
+#resultats h3 {
+    margin: 14px 0 6px 0;
+    font-size: 14px;
+    color: #2456a6;
+}
+
+#listeTirs {
+    margin: 0;
+    padding-left: 22px;
+    list-style: decimal;
+}
+
+#listeTirs li {
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+/* =====================================
+   CENTRE : SCORE
+   ===================================== */
+
+#scoreCentre {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: rgba(36, 86, 166, 0.92);
+    color: white;
+    padding: 10px 26px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* =====================================
+   DROITE : REGLAGES
+   ===================================== */
+
+#panneau {
+    right: 12px;
+    width: 300px;
+}
+
+.rubrique {
+    margin-bottom: 6px;
+}
+
+.rubrique-titre {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+}
+
+.rubrique-titre span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.rubrique-titre:hover {
+    filter: brightness(1.1);
+}
+
+.bleu   { background: #2456a6; }
+.orange { background: #e07b00; }
+.vert   { background: #2e8b57; }
+.rouge  { background: #c0392b; }
+.violet { background: #7b3fa0; }
+
+/* Contenu ferme par defaut, ouvert par le bouton + */
+.contenu {
+    display: none;
+    padding: 8px 4px 4px 4px;
+}
+
+.contenu.ouvert {
+    display: block;
+}
+
+/* Un reglage : nom + valeur sur une ligne, curseur dessous */
+.parametre {
+    margin-bottom: 8px;
+}
+
+.parametre label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2px;
+    font-size: 12px;
+}
+
+.parametre .valeur {
+    font-weight: bold;
+    color: #2456a6;
+}
+
+.parametre input[type="range"],
+.parametre select {
+    width: 100%;
+}
+
+.parametre input[type="color"] {
+    width: 100%;
+    height: 26px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 1px;
+    cursor: pointer;
+}
+
+/* Bouton de lancement */
+.bouton-lancer {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #2e8b57;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bouton-lancer:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+#compteurTirs {
+    margin: 8px 0 0 0;
+    text-align: center;
+    font-weight: bold;
+}
