@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Info3BA - Coups francs</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+    <!-- =========================
+         CENTRE : SCORE FINAL
+         ========================= -->
+    <div id="scoreCentre">
+        <div id="scoreTotal">Score : 0 point</div>
+    </div>
+
+    <!-- =========================
+         GAUCHE : RESULTATS DES TIRS
+         ========================= -->
+    <div id="resultats" class="panneau-lateral">
+        <h2>Résultats des tirs</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tir</th>
+                    <th>Résultat</th>
+                    <th>Trou visé</th>
+                    <th>Points</th>
+                    <th>Score cumulé</th>
+                </tr>
+            </thead>
+            <tbody id="tableauTirs"></tbody>
+        </table>
+
+        <h3>Liste des tirs</h3>
+        <ol id="listeTirs"></ol>
+    </div>
+
+    <!-- =========================
+         DROITE : REGLAGES
+         ========================= -->
+    <div id="panneau" class="panneau-lateral">
+        <h2>Réglages</h2>
+
+        <div class="rubrique">
+            <button class="rubrique-titre bleu" data-cible="camera">Caméra <span>+</span></button>
+            <div class="contenu" id="camera"></div>
+        </div>
+
+        <div class="rubrique">
+            <button class="rubrique-titre orange" data-cible="eclairage">Éclairage <span>+</span></button>
+            <div class="contenu" id="eclairage"></div>
+        </div>
+
+        <div class="rubrique">
+            <button class="rubrique-titre vert" data-cible="mur">Mur <span>+</span></button>
+            <div class="contenu" id="mur"></div>
+        </div>
+
+        <div class="rubrique">
+            <button class="rubrique-titre vert" data-cible="mannequins">Mannequins (Phong) <span>+</span></button>
+            <div class="contenu" id="mannequins"></div>
+        </div>
+
+        <div class="rubrique">
+            <button class="rubrique-titre rouge" data-cible="ballon">Ballon <span>+</span></button>
+            <div class="contenu" id="ballon"></div>
+        </div>
+
+        <div class="rubrique">
+            <button class="rubrique-titre violet" data-cible="trajectoires">Trajectoire <span>+</span></button>
+            <div class="contenu" id="trajectoires"></div>
+        </div>
+
+        <div class="rubrique">
+            <button class="rubrique-titre bleu" data-cible="lancementTirs">Lancer de tirs <span>+</span></button>
+            <div class="contenu" id="lancementTirs">
+                <button id="btnLancerTirs" class="bouton-lancer">▶ Lancer le tir 1</button>
+                <p id="compteurTirs">0 / 5 tirs</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- bundle.js regroupe main.js et tous les modules (three.js compris) :
+         il s'ouvre directement par double-clic, sans serveur local. -->
+    <script src="../JS/bundle.js"></script>
+</body>
+</html>
